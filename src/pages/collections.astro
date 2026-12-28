@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const writings = (await getCollection('writings', ({ data }) => (import.meta.env.DEV || data.draft !== true) && Boolean(data.collection)))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const grouped = new Map<string, typeof writings>();
+for (const entry of writings) {
+  const name = entry.data.collection!;
+  grouped.set(name, [...(grouped.get(name) ?? []), entry]);
+}
+---
+<BaseLayout title="Collections" description="Themed collections and series of writing." active="collections">
+  <section class="archive-intro">
+    <p class="eyebrow">GROUPED BY THREADS <span class="eyebrow-rule"></span> 03</p>
+    <h1>Collections<span class="title-period">.</span></h1>
+    <p>Some pieces belong together. Collections bring them into conversation.</p>
+  </section>
+  <section class="collection-list">
+    {grouped.size > 0 ? [...grouped.entries()].map(([name, entries], index) => (
+      <article class="collection-row">
+        <span class="collection-index">{String(index + 1).padStart(2, '0')}</span>
+        <div>
+          <h2>{name}</h2>
+          <p>{entries.length} {entries.length === 1 ? 'piece' : 'pieces'}</p>
+          <ul>{entries.map((entry) => <li><a href={`/read/${entry.id}/`}>{entry.data.title}</a></li>)}</ul>
+        </div>
+      </article>
+    )) : (
+      <p class="empty-state">Collections will appear here when you give two or more pieces a shared collection name in their Markdown frontmatter.</p>
+    )}
+  </section>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WritingCard from '../../components/WritingCard.astro';
+import { getCollection } from 'astro:content';
+const entries = (await getCollection('writings', ({ data }) => (import.meta.env.DEV || data.draft !== true) && data.type === 'poem'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title="Poems" description="Poetry in Hindi and English." active="poems">
+  <section class="archive-intro">
+    <p class="eyebrow">THE POETRY ARCHIVE <span class="eyebrow-rule"></span> 01</p>
+    <h1>Poems<span class="title-period">.</span></h1>
+    <p>A collection of lines, pauses, and things that needed a page.</p>
+  </section>
+  <section class="archive-content" aria-label="Poem archive">
+    <div class="archive-toolbar">
+      <label class="search-field"><span class="sr-only">Search poems</span><input type="search" placeholder="Search poems…" data-search /></label>
+      <label class="filter-field"><span class="sr-only">Filter by language</span><select data-language-filter><option value="all">All languages</option><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+    </div>
+    <div class="writing-grid archive-grid" data-writing-list>
+      {entries.map((entry) => <WritingCard entry={entry} />)}
+    </div>
+    <p class="empty-state" data-empty-state hidden>No poems match this search yet.</p>
+    {entries.length === 0 && <p class="empty-state">Your poetry archive is waiting for its first entry.</p>}
+  </section>
+  <script>
+    import { setupWritingFilters } from '../../scripts/writing-filters';
+    setupWritingFilters();
+  </script>
+</BaseLayout>

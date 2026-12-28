@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WritingCard from '../../components/WritingCard.astro';
+import { getCollection } from 'astro:content';
+const entries = (await getCollection('writings', ({ data }) => (import.meta.env.DEV || data.draft !== true) && data.type !== 'poem'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title="Writings" description="Essays, reflections, stories, and notes in Hindi and English." active="writings">
+  <section class="archive-intro">
+    <p class="eyebrow">BEYOND POETRY <span class="eyebrow-rule"></span> 02</p>
+    <h1>Writings<span class="title-period">.</span></h1>
+    <p>Reflections, essays, stories, fragments, and thoughts that take other forms.</p>
+  </section>
+  <section class="archive-content" aria-label="Writing archive">
+    <div class="archive-toolbar">
+      <label class="search-field"><span class="sr-only">Search writings</span><input type="search" placeholder="Search writings…" data-search /></label>
+      <label class="filter-field"><span class="sr-only">Filter by language</span><select data-language-filter><option value="all">All languages</option><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+      <label class="filter-field"><span class="sr-only">Filter by type</span><select data-type-filter><option value="all">All types</option><option value="essay">Essays</option><option value="reflection">Reflections</option><option value="story">Stories</option><option value="note">Notes</option></select></label>
+    </div>
+    <div class="writing-grid archive-grid" data-writing-list>
+      {entries.map((entry) => <WritingCard entry={entry} />)}
+    </div>
+    <p class="empty-state" data-empty-state hidden>No writings match this search yet.</p>
+    {entries.length === 0 && <p class="empty-state">Your writing archive is waiting for its first entry.</p>}
+  </section>
+  <script>
+    import { setupWritingFilters } from '../../scripts/writing-filters';
+    setupWritingFilters();
+  </script>
+</BaseLayout>

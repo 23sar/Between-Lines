@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config';
+---
+<BaseLayout title="About" description="About this personal literary archive." active="about">
+  <section class="archive-intro about-intro">
+    <p class="eyebrow">A NOTE FROM THE AUTHOR <span class="eyebrow-rule"></span> 04</p>
+    <h1>About<span class="title-period">.</span></h1>
+    <p>This space is a work in progress, just like the person writing in it.</p>
+  </section>
+  <section class="about-copy">
+    <p class="about-lead">A place to gather words in two languages, across different moods and forms.</p>
+    <p>{siteConfig.description}</p>
+    <p>The author introduction can be added here whenever you are ready. Until then, the writing can speak first.</p>
+  </section>
+</BaseLayout>
