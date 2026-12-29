@@ -116,11 +116,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .reading-meta span { border-left: 1px solid var(--line); padding-left: 15px; }
 .draft-warning { background: #f1e9de; color: #704d27; padding: 11px 13px; margin: 19px 0 0; font-size: 10px; }
 .prose { padding: 40px 0 20px; font-family: var(--reading-serif); font-size: 21px; font-weight: 400; line-height: 1.75; }
-.prose p { margin: 0 0 1.3em; font-weight: 400; }
+.prose p { margin: 0 0 1.3em; font-weight: 400; white-space: pre-line; }
 .prose li { font-weight: 400; }
 .prose strong { font-weight: 600; }
-/* Markdown soft line breaks are retained inside poem paragraphs. This lets you type one poetic line per source line. */
-.reading-poem .prose p { white-space: pre-line; margin-bottom: 1.65em; }
+/* Preserve poetic stanza spacing while soft line breaks stay intact across all writing types. */
+.reading-poem .prose p { margin-bottom: 1.65em; }
 .reading-poem .prose { line-height: 1.9; }
 .prose h2, .prose h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; margin: 1.7em 0 .6em; }
 .prose h2 { font-size: 34px; }
