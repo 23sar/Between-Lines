@@ -10,7 +10,6 @@ tags:
   - "english"
 ---
 
-
 Men, the symbol of strength
 And Self dependence,
 Even though 
