@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig } from '../config';
 ---
 <BaseLayout title="About" description="About this personal literary archive." active="about">
   <section class="archive-intro about-intro">
@@ -9,8 +8,8 @@ import { siteConfig } from '../config';
     <p>This space is a work in progress, just like the person writing in it.</p>
   </section>
   <section class="about-copy">
-    <p class="about-lead">A place to gather words in two languages, across different moods and forms.</p>
-    <p>{siteConfig.description}</p>
-    <p>The author introduction can be added here whenever you are ready. Until then, the writing can speak first.</p>
+    <p class="about-lead">A personal archive of poetry, reflections, and late-night thoughts in two languages. Some feelings belong to English; others only make sense in Hindi.</p>
+    <p class="devanagari-text" lang="hi">कुछ बातें यूँ ही कही नहीं जातीं — वे बस पन्नों पर अपना रास्ता ढूँढ़ लेती हैं। यह जगह उन्हीं शब्दों, ख़ामोशियों और विचारों को सहेजने के लिए है।</p>
+    <p>Read slowly. Leave with whatever stays.</p>
   </section>
 </BaseLayout>
