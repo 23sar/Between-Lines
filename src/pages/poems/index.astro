@@ -9,21 +9,27 @@ const entries = (await getCollection('writings', ({ data }) => (import.meta.env.
   <section class="archive-intro">
     <p class="eyebrow">THE POETRY ARCHIVE <span class="eyebrow-rule"></span> 01</p>
     <h1>Poems<span class="title-period">.</span></h1>
-    <p>A collection of lines, pauses, and things that needed a page.</p>
+    <p>A collection of lines, pauses, and things that needed a page — in English, Devanagari Hindi, and Romanized Hindi.</p>
   </section>
   <section class="archive-content" aria-label="Poem archive">
     <div class="archive-toolbar">
-      <label class="search-field"><span class="sr-only">Search poems</span><input type="search" placeholder="Search poems…" data-search /></label>
-      <label class="filter-field"><span class="sr-only">Filter by language</span><select data-language-filter><option value="all">All languages</option><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+      <p class="archive-count" data-result-count aria-live="polite">Showing {entries.length} of {entries.length} poems</p>
+      <div class="archive-controls">
+        <label class="search-field"><span class="sr-only">Search poems</span><input type="search" placeholder="Search titles, tags, or any line…" data-search /></label>
+        <label class="filter-field"><span class="sr-only">Filter by language</span><select data-language-filter><option value="all">All languages</option><option value="en">English</option><option value="hi">Hindi</option></select></label>
+      </div>
     </div>
     <div class="writing-grid archive-grid" data-writing-list>
       {entries.map((entry) => <WritingCard entry={entry} />)}
     </div>
-    <p class="empty-state" data-empty-state hidden>No poems match this search yet.</p>
+    <div class="empty-state" data-empty-state hidden>
+      <p>No poems match your search or filter. Try a different line or reset your filters.</p>
+      <button class="text-link reset-filters-btn" type="button" data-reset-filters>Clear filters</button>
+    </div>
     {entries.length === 0 && <p class="empty-state">Your poetry archive is waiting for its first entry.</p>}
   </section>
   <script>
     import { setupWritingFilters } from '../../scripts/writing-filters';
-    setupWritingFilters();
+    setupWritingFilters('poem', 'poems');
   </script>
 </BaseLayout>

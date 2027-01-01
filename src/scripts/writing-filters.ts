@@ -1,11 +1,15 @@
-export function setupWritingFilters() {
+export function setupWritingFilters(singular = 'piece', plural = 'pieces') {
   const search = document.querySelector<HTMLInputElement>('[data-search]');
   const language = document.querySelector<HTMLSelectElement>('[data-language-filter]');
   const type = document.querySelector<HTMLSelectElement>('[data-type-filter]');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-writing-card]'));
   const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
+  const resultCount = document.querySelector<HTMLElement>('[data-result-count]');
+  const resetBtn = document.querySelector<HTMLButtonElement>('[data-reset-filters]');
 
   if (!cards.length) return;
+
+  const total = cards.length;
 
   const applyFilters = () => {
     const query = search?.value.trim().toLocaleLowerCase() ?? '';
@@ -31,7 +35,19 @@ export function setupWritingFilters() {
     }
 
     if (emptyState) emptyState.hidden = visibleCount !== 0;
+    if (resultCount) {
+      const noun = total === 1 ? singular : plural;
+      resultCount.textContent = `Showing ${visibleCount} of ${total} ${noun}`;
+    }
   };
+
+  resetBtn?.addEventListener('click', () => {
+    if (search) search.value = '';
+    if (language) language.value = 'all';
+    if (type) type.value = 'all';
+    applyFilters();
+    search?.focus();
+  });
 
   search?.addEventListener('input', applyFilters);
   language?.addEventListener('change', applyFilters);

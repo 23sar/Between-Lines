@@ -1,15 +1,61 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const writings = await getCollection('writings', ({ data }) => import.meta.env.DEV || data.draft !== true);
+const poemCount = writings.filter((entry) => entry.data.type === 'poem').length;
+const proseCount = writings.filter((entry) => entry.data.type !== 'poem').length;
+const collectionCount = new Set(writings.map((entry) => entry.data.collection).filter(Boolean)).size;
 ---
-<BaseLayout title="About" description="About this personal literary archive." active="about">
+<BaseLayout title="About" description="About Between Lines — a personal bilingual literary archive of poetry and reflections in Hindi and English." active="about">
   <section class="archive-intro about-intro">
-    <p class="eyebrow">A NOTE FROM THE AUTHOR <span class="eyebrow-rule"></span> 04</p>
+    <p class="eyebrow">A NOTE FROM THE ARCHIVE <span class="eyebrow-rule"></span> 04</p>
     <h1>About<span class="title-period">.</span></h1>
-    <p>This space is a work in progress, just like the person writing in it.</p>
+    <p>A quiet space for words that stay longer than the moment they were written.</p>
   </section>
+
   <section class="about-copy">
-    <p class="about-lead">A personal archive of poetry, reflections, and late-night thoughts in two languages. Some feelings belong to English; others only make sense in Hindi.</p>
-    <p class="devanagari-text" lang="hi">कुछ बातें यूँ ही कही नहीं जातीं — वे बस पन्नों पर अपना रास्ता ढूँढ़ लेती हैं। यह जगह उन्हीं शब्दों, ख़ामोशियों और विचारों को सहेजने के लिए है।</p>
-    <p>Read slowly. Leave with whatever stays.</p>
+    <p class="about-lead">Some things are written. Others simply find their way onto a page.</p>
+
+    <p><strong>Between Lines</strong> is a personal literary archive built to hold poems, reflections, and unfinished thoughts in one calm place. It exists without noise, timelines, or algorithms — only lines worth returning to.</p>
+
+    <p>Some feelings belong naturally to English; others only make sense in Hindi. Here, both languages live side by side — Hindi in Devanagari script and Hindi written in Latin letters — each given the space and typography it deserves.</p>
+
+    <blockquote class="about-hindi" lang="hi">
+      <p class="devanagari-text">कुछ बातें यूँ ही कही नहीं जातीं — वे बस पन्नों पर अपना रास्ता ढूँढ़ लेती हैं। यह जगह उन्हीं शब्दों, ख़ामोशियों और विचारों को सहेजने के लिए है।</p>
+    </blockquote>
+
+    <div class="about-sections" aria-label="What you will find here">
+      <div class="about-section-row">
+        <span class="about-section-index">01</span>
+        <div>
+          <h2>Poems</h2>
+          <p>Short verses and longer stanzas preserving the exact pauses, line breaks, and quiet rhythm they were written with.</p>
+          <a class="text-link" href="/poems/">Browse {poemCount} {poemCount === 1 ? 'poem' : 'poems'} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="about-section-row">
+        <span class="about-section-index">02</span>
+        <div>
+          <h2>Reflections &amp; Writings</h2>
+          <p>Late-night observations, honest fragments, and thoughts about fear, silence, memory, and ordinary weight.</p>
+          <a class="text-link" href="/writings/">Explore {proseCount} {proseCount === 1 ? 'writing' : 'writings'} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="about-section-row">
+        <span class="about-section-index">03</span>
+        <div>
+          <h2>Collections</h2>
+          <p>Pieces gathered by shared mood and thread rather than date alone — a slower way to move through the archive.</p>
+          <a class="text-link" href="/collections/">View {collectionCount} {collectionCount === 1 ? 'collection' : 'collections'} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-closing">
+      <p>Every piece here is a draft until it is ready to be shared. Read slowly. Leave with whatever stays.</p>
+    </div>
   </section>
 </BaseLayout>

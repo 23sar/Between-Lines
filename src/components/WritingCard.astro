@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, type, language, script, pubDate, excerpt, tags } = entry.data;
+const { title, type, language, script, pubDate, description, excerpt, tags, collection } = entry.data;
 const isDevanagari =
   language === 'hi' &&
   (script ? script === 'deva' : /[\u0900-\u097F]/.test(`${title} ${entry.body ?? ''}`));
@@ -18,12 +18,22 @@ const typeLabels = {
 const formattedDate = pubDate.toLocaleDateString(isDevanagari ? 'hi-IN' : 'en-IN', {
   day: 'numeric', month: 'short', year: 'numeric',
 });
-const searchableBody = (entry.body ?? '')
-  .replace(/<!--[\s\S]*?-->/g, ' ')
+const rawBody = (entry.body ?? '').replace(/<!--[\s\S]*?-->/g, ' ');
+const searchableBody = rawBody
   .replace(/[#>*_`~\[\]()]/g, ' ')
   .replace(/\s+/g, ' ')
   .trim()
   .toLocaleLowerCase();
+
+const previewText = (() => {
+  if (excerpt) return excerpt;
+  if (description) return description;
+  const lines = rawBody
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^[#>*\s]+/, '').trim())
+    .filter(Boolean);
+  return lines.slice(0, 2).join('\n');
+})();
 ---
 <article
   class="writing-card"
@@ -42,6 +52,11 @@ const searchableBody = (entry.body ?? '')
   <h2 class:list={{ 'devanagari-text': isDevanagari }}>
     <a href={`/read/${entry.id}/`}>{title}</a>
   </h2>
-  {excerpt && <p class:list={{ 'devanagari-text': isDevanagari }}>{excerpt}</p>}
-  <a class="text-link" href={`/read/${entry.id}/`} aria-label={`Read ${title}`}>Read piece <span aria-hidden="true">↗</span></a>
+  {previewText && (
+    <p class:list={['writing-card-preview', { 'devanagari-text': isDevanagari }]}>{previewText}</p>
+  )}
+  <div class="writing-card-footer">
+    {collection && <span class="writing-card-collection">{collection}</span>}
+    <a class="text-link" href={`/read/${entry.id}/`} aria-label={`Read ${title}`}>Read piece <span aria-hidden="true">↗</span></a>
+  </div>
 </article>

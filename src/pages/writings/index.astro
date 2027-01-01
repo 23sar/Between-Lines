@@ -13,18 +13,24 @@ const entries = (await getCollection('writings', ({ data }) => (import.meta.env.
   </section>
   <section class="archive-content" aria-label="Writing archive">
     <div class="archive-toolbar">
-      <label class="search-field"><span class="sr-only">Search writings</span><input type="search" placeholder="Search writings…" data-search /></label>
-      <label class="filter-field"><span class="sr-only">Filter by language</span><select data-language-filter><option value="all">All languages</option><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
-      <label class="filter-field"><span class="sr-only">Filter by type</span><select data-type-filter><option value="all">All types</option><option value="essay">Essays</option><option value="reflection">Reflections</option><option value="story">Stories</option><option value="note">Notes</option></select></label>
+      <p class="archive-count" data-result-count aria-live="polite">Showing {entries.length} of {entries.length} writings</p>
+      <div class="archive-controls">
+        <label class="search-field"><span class="sr-only">Search writings</span><input type="search" placeholder="Search titles, tags, or any line…" data-search /></label>
+        <label class="filter-field"><span class="sr-only">Filter by language</span><select data-language-filter><option value="all">All languages</option><option value="en">English</option><option value="hi">Hindi</option></select></label>
+        <label class="filter-field"><span class="sr-only">Filter by type</span><select data-type-filter><option value="all">All types</option><option value="essay">Essays</option><option value="reflection">Reflections</option><option value="story">Stories</option><option value="note">Notes</option></select></label>
+      </div>
     </div>
     <div class="writing-grid archive-grid" data-writing-list>
       {entries.map((entry) => <WritingCard entry={entry} />)}
     </div>
-    <p class="empty-state" data-empty-state hidden>No writings match this search yet.</p>
+    <div class="empty-state" data-empty-state hidden>
+      <p>No writings match your search or filter. Try a different phrase or reset your filters.</p>
+      <button class="text-link reset-filters-btn" type="button" data-reset-filters>Clear filters</button>
+    </div>
     {entries.length === 0 && <p class="empty-state">Your writing archive is waiting for its first entry.</p>}
   </section>
   <script>
     import { setupWritingFilters } from '../../scripts/writing-filters';
-    setupWritingFilters();
+    setupWritingFilters('writing', 'writings');
   </script>
 </BaseLayout>
