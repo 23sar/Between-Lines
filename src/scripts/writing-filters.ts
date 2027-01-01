@@ -14,7 +14,12 @@ export function setupWritingFilters() {
     let visibleCount = 0;
 
     for (const card of cards) {
-      const searchableText = [card.dataset.title, card.dataset.tags, card.textContent]
+      const searchableText = [
+        card.dataset.title,
+        card.dataset.tags,
+        card.dataset.body,
+        card.textContent,
+      ]
         .join(' ')
         .toLocaleLowerCase();
       const matchesQuery = !query || searchableText.includes(query);

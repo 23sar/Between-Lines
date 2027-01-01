@@ -9,6 +9,7 @@ const writings = defineCollection({
     description: z.string().optional(),
     type: z.enum(['poem', 'essay', 'reflection', 'story', 'note']),
     language: z.enum(['en', 'hi']),
+    script: z.enum(['deva', 'latn']).optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     draft: z.boolean().default(true),

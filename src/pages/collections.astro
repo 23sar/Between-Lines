@@ -22,7 +22,10 @@ for (const entry of writings) {
         <div>
           <h2>{name}</h2>
           <p>{entries.length} {entries.length === 1 ? 'piece' : 'pieces'}</p>
-          <ul>{entries.map((entry) => <li><a href={`/read/${entry.id}/`}>{entry.data.title}</a></li>)}</ul>
+          <ul>{entries.map((entry) => {
+            const isDeva = entry.data.language === 'hi' && (entry.data.script ? entry.data.script === 'deva' : /[\u0900-\u097F]/.test(`${entry.data.title} ${entry.body ?? ''}`));
+            return <li><a class:list={{ 'devanagari-text': isDeva }} href={`/read/${entry.id}/`}>{entry.data.title}</a></li>;
+          })}</ul>
         </div>
       </article>
     )) : (

@@ -8,6 +8,17 @@ const writings = (await getCollection('writings', ({ data }) => import.meta.env.
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const featured = writings.find((entry) => entry.data.featured) ?? writings[0];
 const latest = writings.filter((entry) => entry.id !== featured?.id).slice(0, 3);
+const featuredIsDevanagari =
+  featured?.data.language === 'hi' &&
+  (featured.data.script
+    ? featured.data.script === 'deva'
+    : /[\u0900-\u097F]/.test(`${featured.data.title} ${featured.body ?? ''}`));
+const featuredLangLabel =
+  featured?.data.language === 'hi'
+    ? featuredIsDevanagari
+      ? 'हिन्दी'
+      : 'HINDI · LATIN'
+    : 'ENGLISH';
 ---
 <BaseLayout active="home">
   <section class="home-hero">
@@ -26,8 +37,8 @@ const latest = writings.filter((entry) => entry.id !== featured?.id).slice(0, 3)
     {featured ? (
       <div class="feature-layout">
         <div class="feature-copy">
-          <p class="meta-line">{featured.data.type.toUpperCase()} · {featured.data.language === 'hi' ? 'हिन्दी' : 'ENGLISH'}</p>
-          <h2 id="featured-heading" class:list={{ 'devanagari-text': featured.data.language === 'hi' }}>{featured.data.title}</h2>
+          <p class="meta-line">{featured.data.type.toUpperCase()} · {featuredLangLabel}</p>
+          <h2 id="featured-heading" class:list={{ 'devanagari-text': featuredIsDevanagari }}>{featured.data.title}</h2>
           <p>{featured.data.description ?? featured.data.excerpt}</p>
           <a class="text-link" href={`/read/${featured.id}/`}>Read this piece <span aria-hidden="true">↗</span></a>
           {import.meta.env.DEV && featured.data.draft && <p class="dev-note">Local preview only — this starter entry is a draft and will not appear in the production build.</p>}

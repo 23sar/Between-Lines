@@ -6,13 +6,24 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, type, language, pubDate, excerpt, tags } = entry.data;
+const { title, type, language, script, pubDate, excerpt, tags } = entry.data;
+const isDevanagari =
+  language === 'hi' &&
+  (script ? script === 'deva' : /[\u0900-\u097F]/.test(`${title} ${entry.body ?? ''}`));
+const languageLabel =
+  language === 'hi' ? (isDevanagari ? 'हिन्दी' : 'Hindi · Latin') : 'English';
 const typeLabels = {
   poem: 'Poem', essay: 'Essay', reflection: 'Reflection', story: 'Story', note: 'Note',
 };
-const formattedDate = pubDate.toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-IN', {
+const formattedDate = pubDate.toLocaleDateString(isDevanagari ? 'hi-IN' : 'en-IN', {
   day: 'numeric', month: 'short', year: 'numeric',
 });
+const searchableBody = (entry.body ?? '')
+  .replace(/<!--[\s\S]*?-->/g, ' ')
+  .replace(/[#>*_`~\[\]()]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim()
+  .toLocaleLowerCase();
 ---
 <article
   class="writing-card"
@@ -21,15 +32,16 @@ const formattedDate = pubDate.toLocaleDateString(language === 'hi' ? 'hi-IN' : '
   data-language={language}
   data-type={type}
   data-tags={tags.join(' ').toLocaleLowerCase()}
+  data-body={searchableBody}
 >
   <div class="writing-card-meta">
     <span>{typeLabels[type]}</span>
-    <span>{language === 'hi' ? 'हिन्दी' : 'English'}</span>
+    <span>{languageLabel}</span>
     <time datetime={pubDate.toISOString()}>{formattedDate}</time>
   </div>
-  <h2 class:list={{ 'devanagari-text': language === 'hi' }}>
+  <h2 class:list={{ 'devanagari-text': isDevanagari }}>
     <a href={`/read/${entry.id}/`}>{title}</a>
   </h2>
-  {excerpt && <p class:list={{ 'devanagari-text': language === 'hi' }}>{excerpt}</p>}
+  {excerpt && <p class:list={{ 'devanagari-text': isDevanagari }}>{excerpt}</p>}
   <a class="text-link" href={`/read/${entry.id}/`} aria-label={`Read ${title}`}>Read piece <span aria-hidden="true">↗</span></a>
 </article>

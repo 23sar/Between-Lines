@@ -2,10 +2,12 @@
 title: "Khwaab"
 type: poem
 language: hi
+script: latn
 pubDate: 2026-12-30
 draft: false
 featured: false
 tags: []
+collection: "Dreams & Quiet Nights"
 ---
 
 Khwaab kuch khuli aankhon se dekhe hue 

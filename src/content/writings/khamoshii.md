@@ -2,10 +2,12 @@
 title: "Khamoshii"
 type: poem
 language: hi
+script: latn
 pubDate: 2026-12-30
 draft: false
 featured: false
 tags: []
+collection: "Unspoken Silence"
 ---
 
 Khamoshi, kuch kehti nahi 

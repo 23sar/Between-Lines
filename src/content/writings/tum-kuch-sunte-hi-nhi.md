@@ -2,10 +2,12 @@
 title: "Tum kuch sunte hi nhi..."
 type: reflection
 language: hi
+script: latn
 pubDate: 2026-12-30
 draft: false
 featured: false
 tags: []
+collection: "Unspoken Silence"
 ---
 
 Meri tum sunte nahi bas apni kehte jate ho,

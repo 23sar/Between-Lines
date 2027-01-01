@@ -2,10 +2,12 @@
 title: "Log darte hai"
 type: poem
 language: hi
+script: latn
 pubDate: 2026-12-30
 draft: false
 featured: false
 tags: []
+collection: "Inner Weight"
 ---
 
 Log darte hai 

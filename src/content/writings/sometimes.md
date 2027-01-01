@@ -6,6 +6,7 @@ pubDate: 2026-12-30
 draft: false
 featured: false
 tags: []
+collection: "Inner Weight"
 ---
 
 Sometimes it's depression 

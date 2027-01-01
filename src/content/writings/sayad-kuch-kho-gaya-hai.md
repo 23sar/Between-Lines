@@ -2,10 +2,12 @@
 title: "Sayad kuch kho gaya hai"
 type: poem
 language: hi
+script: latn
 pubDate: 2026-12-30
 draft: false
 featured: true
 tags: []
+collection: "Unspoken Silence"
 ---
 
 Kuch to hai jo kho sa gya hai 

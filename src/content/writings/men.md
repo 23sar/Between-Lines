@@ -8,6 +8,7 @@ draft: false
 featured: false
 tags:
   - "english"
+collection: "Inner Weight"
 ---
 
 Men, the symbol of strength

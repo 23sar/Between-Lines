@@ -2,11 +2,14 @@
 title: "ख्वाबों की तस्तारी"
 type: poem
 language: hi
+script: deva
 pubDate: 2026-12-30
 draft: false
 featured: false
 tags:
   - "dream"
+  - "hindi"
+collection: "Dreams & Quiet Nights"
 ---
 
 कहीं दूर नीले आसमान के नीचे
